@@ -1,0 +1,174 @@
+<!-- <div class="container mt-4" dir="rtl">
+  <h2 class="text-center mb-4">🔧 פאנל ניהול מערכת</h2>
+
+  <div *ngIf="api.currentUser?.role !== 'Admin'" class="alert alert-danger">
+    <h4>⚠️ אין לך הרשאה לצפות בדף זה</h4>
+    <p>רק משתמשים עם הרשאת מנהל יכולים לגשת לפאנל הניהול.</p>
+  </div>
+
+  <div *ngIf="api.currentUser?.role === 'Admin'">
+    
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h4>👥 בקשות להרשאת העלאה ({{ pendingUsers.length }})</h4>
+      </div>
+      <div class="card-body">
+        
+        <div *ngIf="loading" class="text-center p-4">
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">טוען...</span>
+          </div>
+          <p class="mt-2">טוען בקשות...</p>
+        </div>
+
+        <div *ngIf="!loading && pendingUsers.length === 0" class="alert alert-info">
+          ✅ אין בקשות ממתינות כרגע
+        </div>
+
+        <div *ngIf="!loading && pendingUsers.length > 0">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>שם משתמש</th>
+                <th>אימייל</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of pendingUsers">
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                  <button 
+                    class="btn btn-success btn-sm"
+                    (click)="approveUser(user.id)">
+                    ✓ אשר
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-danger text-white">
+        <h4>🗑️ ניהול מתכונים ({{ allRecipes.length }} מתכונים)</h4>
+      </div>
+      <div class="card-body">
+        
+        <div *ngIf="allRecipes.length === 0" class="alert alert-info">
+          אין מתכונים במערכת
+        </div>
+
+        <div *ngIf="allRecipes.length > 0" class="table-responsive">
+          <table class="table table-striped table-hover">
+            <thead>
+              <tr>
+                <th>תמונה</th>
+                <th>שם המתכון</th>
+                <th>סוג</th>
+                <th>מחבר</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let recipe of allRecipes">
+                <td>
+                  <img 
+                    *ngIf="recipe.main_image" 
+                    [src]="'http://127.0.0.1:5000' + recipe.main_image" 
+                    alt="{{ recipe.title }}"
+                    style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                  <span *ngIf="!recipe.main_image" class="text-muted">אין תמונה</span>
+                </td>
+                <td><strong>{{ recipe.title }}</strong></td>
+                <td>
+                  <span 
+                    class="badge"
+                    [class.bg-primary]="recipe.type === 'Dairy'"
+                    [class.bg-danger]="recipe.type === 'Meat'"
+                    [class.bg-success]="recipe.type === 'Parve'">
+                    {{ recipe.type === 'Dairy' ? 'חלבי' : recipe.type === 'Meat' ? 'בשרי' : 'פרווה' }}
+                  </span>
+                </td>
+                <td>{{ recipe.author }}</td>
+                <td>
+                  <button 
+                    class="btn btn-danger btn-sm"
+                    (click)="deleteRecipe(recipe.id, recipe.title)">
+                    🗑️ מחק
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div> -->
+<div class="container mt-4 text-end" dir="rtl" *ngIf="api.currentUser?.role === 'Admin'">
+  <h2 class="mb-4 fw-bold">🔧 פאנל ניהול מערכת</h2>
+
+  <div class="row">
+    <div class="col-md-5 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">בקשות ממתינות ({{pendingUsers.length}})</h5>
+        </div>
+        <div class="card-body">
+          <div *ngIf="loading" class="text-center p-3">
+            <div class="spinner-border spinner-border-sm"></div>
+          </div>
+
+          <div *ngIf="!loading && pendingUsers.length === 0" class="alert alert-info small">
+            אין בקשות חדשות
+          </div>
+
+          <table class="table table-sm" *ngIf="!loading && pendingUsers.length > 0">
+            <tbody>
+              <tr *ngFor="let user of pendingUsers">
+                <td>{{user.username}}</td>
+                <td class="text-start">
+                  <button class="btn btn-success btn-sm" (click)="approveUser(user.id)">אשר</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-7 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-danger text-white">
+          <h5 class="mb-0">ניהול מתכונים</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-sm align-middle">
+            <tr *ngFor="let recipe of allRecipes">
+              <td>
+                <img [src]="'http://127.0.0.1:5000' + recipe.main_image" class="rounded" style="width: 40px; height: 40px; object-fit: cover;" *ngIf="recipe.main_image">
+              </td>
+              <td>{{recipe.title}}</td>
+              <td class="text-start">
+                <button class="btn btn-outline-danger btn-sm" (click)="deleteRecipe(recipe.id, recipe.title)">מחק</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container mt-5 text-center" *ngIf="api.currentUser?.role !== 'Admin'">
+  <div class="alert alert-danger shadow">
+    <h4>גישה חסומה</h4>
+    <p>אין לך הרשאות מנהל.</p>
+    <button class="btn btn-primary btn-sm" routerLink="/">חזרה לבית</button>
+  </div>
+</div>

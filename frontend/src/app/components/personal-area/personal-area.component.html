@@ -1,0 +1,97 @@
+<div class="container mt-4 text-end" dir="rtl">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card p-4 shadow-sm text-center">
+        <h3>הפרופיל שלי</h3>
+        <p>שם: {{ api.currentUser?.username }}</p>
+        <p>
+          תפקיד:
+          <span class="badge bg-secondary">{{ api.currentUser?.role }}</span>
+        </p>
+        <button
+          class="btn btn-warning w-100 mt-2"
+          *ngIf="api.currentUser?.role === 'Reader'"
+          (click)="requestRole()"
+        >
+          בקש הרשאת העלאה 
+        </button>
+      </div>
+    </div>
+
+    <div class="col-md-8" *ngIf="api.currentUser?.role !== 'Reader'">
+      <div class="card p-4 shadow-sm">
+        <h4>הוספת מתכון חדש</h4>
+        <input
+          type="text"
+          class="form-control mb-2"
+          placeholder="שם המתכון"
+          [(ngModel)]="newRecipe.title"
+        />
+        <textarea
+          class="form-control mb-2"
+          placeholder="הוראות הכנה"
+          [(ngModel)]="newRecipe.instructions"
+        ></textarea>
+        <select class="form-select mb-3" [(ngModel)]="newRecipe.type">
+          <option value="Parve">פרווה</option>
+          <option value="Dairy">חלבי</option>
+          <option value="Meat">בשרי</option>
+        </select>
+
+        <h6>הוספת רכיבים:</h6>
+        <div class="input-group mb-2" dir="rtl">
+          <input
+            type="text"
+            #p
+            class="form-control"
+            placeholder="מוצר (למשל: קמח)"
+          />
+          <input type="number" #a class="form-control" placeholder="כמות" />
+          <input
+            type="text"
+            #u
+            class="form-control"
+            placeholder="יחידה (למשל: כוס)"
+          />
+
+          <button
+            class="btn btn-outline-secondary"
+            type="button"
+            (click)="
+              addIng(p.value, a.value, u.value);
+              p.value = '';
+              a.value = '';
+              u.value = ''
+            "
+          >
+            +
+          </button>
+        </div>
+
+        <ul class="list-group mb-3 shadow-sm" *ngIf="ingredients.length > 0">
+          <li
+            *ngFor="let ing of ingredients; let i = index"
+            class="list-group-item d-flex justify-content-between align-items-center"
+          >
+            <span>{{ ing.amount }} {{ ing.unit }} {{ ing.product }}</span>
+            <button
+              class="btn btn-sm btn-danger"
+              (click)="ingredients.splice(i, 1)"
+            >
+              הסר
+            </button>
+          </li>
+        </ul>
+
+        <input
+          type="file"
+          class="form-control mb-3"
+          (change)="onFileSelected($event)"
+        />
+        <button class="btn btn-success w-100" (click)="save()">
+          פרסם מתכון [cite: 36]
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

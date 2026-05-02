@@ -1,0 +1,31 @@
+<div class="container mt-5" dir="rtl">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card shadow-lg p-4">
+        <h2 class="text-center mb-4 text-primary">יצירת חשבון חדש</h2>
+        
+        <div class="mb-3">
+          <label class="form-label">שם משתמש</label>
+          <input type="text" class="form-control" [(ngModel)]="user.username" placeholder="הקלידו שם משתמש">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">כתובת אימייל</label>
+          <input type="email" class="form-control" [(ngModel)]="user.email" placeholder="name@example.com">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">סיסמה</label>
+          <input type="password" class="form-control" [(ngModel)]="user.password" placeholder="בחרו סיסמה חזקה">
+        </div>
+
+        <button class="btn btn-primary w-100 py-2 mb-3" (click)="register()">הרשמה</button>
+        
+        <div class="text-center">
+          <span>כבר רשומים? </span>
+          <a routerLink="/login" class="text-decoration-none">התחברו כאן</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

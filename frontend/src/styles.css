@@ -1,0 +1,101 @@
+/* פונט מודרני ותמיכה בעברית */
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary-color: #ff4757;
+  --secondary-color: #2f3542;
+  --bg-light: #f1f2f6;
+  --white: #ffffff;
+}
+
+body {
+  font-family: 'Assistant', sans-serif;
+  background-color: var(--bg-light);
+  margin: 0;
+  padding: 0;
+  direction: rtl; /* יישור לימין לכל האתר */
+}
+
+[cite_start]/* עיצוב כרטיסי מתכונים [cite: 5, 24] */
+.card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background: var(--white);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* עיצוב כפתורים */
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 50px !important;
+  padding: 10px 25px !important;
+  font-weight: 600 !important;
+}
+
+.btn-outline-primary {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  border-radius: 50px !important;
+}
+
+/* עיצוב טפסים */
+.form-control, .form-select {
+  border-radius: 12px !important;
+  border: 1px solid #dfe4ea !important;
+  padding: 12px !important;
+}
+
+.form-control:focus {
+  outline: none !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 0.25rem rgba(255, 71, 87, 0.25) !important;
+}
+
+[cite_start]/* עיצוב גלריית וריאציות [cite: 6, 61-68] */
+.variation-img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 3px solid transparent;
+}
+
+.variation-img:hover {
+  border-color: var(--primary-color);
+}
+
+/* תגיות כשרות וסטטוס */
+.badge {
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+/* תיקון החץ בתיבות בחירה (Select) עבור יישור לימין */
+.form-select {
+  /* העברת החץ לצד שמאל של התיבה */
+  background-position: left 0.75rem center !important;
+  
+  /* הוספת מרווח משמאל כדי שהטקסט לא ייכנס תחת החץ */
+  padding-left: 2.5rem !important;
+  
+  /* הוספת מרווח מימין כדי שהטקסט לא ייצמד לקצה הימני */
+  padding-right: 1rem !important;
+}
+
+/* במידה ויש חפיפה ספציפית בגלריה, ניתן להגדיל את רוחב הכפתור */
+.gallery-filter {
+  max-width: 150px;
+}

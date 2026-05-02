@@ -1,0 +1,97 @@
+<!-- <div class="container mt-4 text-end" *ngIf="recipe" dir="rtl">
+  <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a routerLink="/gallery">כל המתכונים</a></li><li class="breadcrumb-item active">{{recipe.title}}</li></ol></nav>
+  <div class="row">
+    <div class="col-md-7">
+      <img [src]="'http://127.0.0.1:5000' + recipe.main_image" class="img-fluid rounded shadow-lg main-recipe-img">
+    </div>
+    <div class="col-md-5">
+      <h1 class="display-5">{{recipe.title}}</h1>
+      <p class="badge bg-info p-2">כשרות: {{recipe.type}} [cite: 40]</p>
+      <p>מאת: <strong>{{recipe.author}}</strong></p>
+      <hr>
+      <h5>וריאציות תמונה[cite: 6, 65]:</h5>
+      <div class="row g-2">
+        <div class="col-4" *ngFor="let path of recipe.variations">
+          <img [src]="'http://127.0.0.1:5000/get_image/' + path" class="img-thumbnail variation-img">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-5">
+    <div class="col-md-4">
+      <div class="card bg-light p-3">
+        <h4>רכיבים[cite: 26, 38]:</h4>
+        <ul class="list-group list-group-flush">
+          <li *ngFor="let i of recipe.ingredients" class="list-group-item bg-transparent">{{i.amount}} {{i.unit}} {{i.product}}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <h4>הוראות הכנה[cite: 40]:</h4>
+      <div class="p-3 border rounded bg-white shadow-sm">{{recipe.instructions}}</div>
+    </div>
+  </div>
+</div> -->
+<div class="container mt-4 text-end" *ngIf="recipe" dir="rtl">
+  <div class="row">
+    <div class="col-md-7">
+      <img [src]="'http://127.0.0.1:5000' + recipe.main_image" class="img-fluid rounded shadow-lg">
+      
+      <h5 class="mt-4">וריאציות תמונה נוספות (Pillow):</h5>
+      <div class="row g-2">
+        <div class="col-4" *ngFor="let v of recipe.variations">
+          <img [src]="'http://127.0.0.1:5000/get_image/' + v" class="img-thumbnail variation-img">
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-5">
+      <h1 class="display-5 fw-bold">{{recipe.title}}</h1>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="badge bg-danger">{{recipe.type}}</span>
+        <span class="text-warning fw-bold" *ngIf="recipe.average_rating > 0">
+          ★ {{recipe.average_rating}} ({{recipe.ratings_count}} ביקורות)
+        </span>
+      </div>
+      <p>מאת: <strong>{{recipe.author}}</strong></p>
+      <hr>
+      <h4>רכיבים:</h4>
+      <ul class="list-group mb-4">
+        <li *ngFor="let i of recipe.ingredients" class="list-group-item">
+          {{i.amount}} {{i.unit}} {{i.product}}
+        </li>
+      </ul>
+      <h4>הוראות הכנה:</h4>
+      <div class="p-3 border rounded bg-white shadow-sm">{{recipe.instructions}}</div>
+    </div>
+  </div>
+
+  <div class="row mt-5">
+    <div class="col-md-6">
+      <h4>ביקורות אחרונות:</h4>
+      <div *ngFor="let r of recipe.reviews" class="card mb-2 p-2 shadow-sm">
+        <div class="d-flex justify-content-between">
+          <strong>{{r.username}}</strong>
+          <span class="text-warning">{{'★'.repeat(r.score)}}</span>
+        </div>
+        <p class="mb-0 small">{{r.comment}}</p>
+      </div>
+      <p *ngIf="recipe.reviews.length === 0" class="text-muted">אין עדיין ביקורות למתכון זה.</p>
+    </div>
+
+    <div class="col-md-6" *ngIf="api.currentUser">
+      <div class="card p-4 shadow-sm bg-light">
+        <h5>הוסף את הביקורת שלך:</h5>
+        <select class="form-select mb-2" [(ngModel)]="userRating.score">
+          <option [value]="5">5 - מצוין</option>
+          <option [value]="4">4 - טוב מאוד</option>
+          <option [value]="3">3 - נחמד</option>
+          <option [value]="2">2 - טעון שיפור</option>
+          <option [value]="1">1 - לא אהבתי</option>
+        </select>
+        <textarea class="form-control mb-2" placeholder="כתוב ביקורת..." [(ngModel)]="userRating.comment"></textarea>
+        <button class="btn btn-primary w-100" (click)="submitRating()">שלח דירוג</button>
+      </div>
+    </div>
+  </div>
+</div>

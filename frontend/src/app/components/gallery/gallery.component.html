@@ -1,0 +1,96 @@
+<!-- <div class="container mt-5 text-end" dir="rtl">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">גלריית מתכונים</h2>
+    
+   <select class="form-select gallery-filter" [(ngModel)]="filterType">
+  <option value="All">הכל</option>
+  <option value="Parve">פרווה</option>
+  <option value="Dairy">חלבי</option>
+  <option value="Meat">בשרי</option>
+</select>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let recipe of filteredRecipes">
+      <div class="card h-100 shadow-sm border-0">
+        <img [src]="'http://127.0.0.1:5000' + recipe.main_image" 
+             class="card-img-top" 
+             *ngIf="recipe.main_image" 
+             alt="תמונה">
+        
+        <div class="card-body">
+          <h5 class="card-title fw-bold">{{ recipe.title }}</h5>
+          <span class="badge bg-light text-dark mb-2">כשרות: {{ recipe.type }}</span>
+          <p class="small text-muted mb-3">מאת: {{ recipe.author }}</p>
+          
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary btn-sm w-100" [routerLink]="['/recipe', recipe.id]">
+              למתכון המלא
+            </button>
+            
+            <button class="btn btn-outline-danger btn-sm" 
+                    *ngIf="api.currentUser?.role === 'Admin'" 
+                    (click)="deleteRecipe(recipe.id)">
+              מחק
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-5" *ngIf="filteredRecipes.length === 0">
+    <p class="lead text-muted">טוען מתכונים או שלא נמצאו תוצאות...</p>
+  </div>
+</div> -->
+<div class="container mt-5 text-end" dir="rtl">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">גלריית מתכונים</h2>
+    
+    <div class="d-flex gap-2">
+      <select class="form-select w-auto shadow-sm" [(ngModel)]="sortBy" (change)="onFilterChange()">
+        <option value="newest">הכי חדש</option>
+        <option value="top_rated">הכי מדורג</option>
+      </select>
+      <select class="form-select w-auto shadow-sm" [(ngModel)]="filterType" (change)="onFilterChange()">
+        <option value="All">כל הסוגים</option>
+        <option value="Parve">פרווה</option>
+        <option value="Dairy">חלבי</option>
+        <option value="Meat">בשרי</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let recipe of recipes">
+      <div class="card h-100 shadow-sm border-0 transition-hover">
+        <img [src]="'http://127.0.0.1:5000' + recipe.main_image" class="card-img-top" *ngIf="recipe.main_image" alt="תמונה">
+        
+        <div class="card-body">
+          <h5 class="card-title fw-bold">{{ recipe.title }}</h5>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge bg-light text-dark">כשרות: {{ recipe.type }}</span>
+            <span class="text-warning fw-bold" *ngIf="recipe.average_rating > 0">★ {{ recipe.average_rating }}</span>
+          </div>
+          <p class="small text-muted mb-3">מאת: {{ recipe.author }}</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary btn-sm w-100 shadow-sm" [routerLink]="['/recipe', recipe.id]">צפה במתכון</button>
+            <button class="btn btn-outline-danger btn-sm shadow-sm" *ngIf="api.currentUser?.role === 'Admin'" (click)="deleteRecipe(recipe.id)">מחק</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mt-4" *ngIf="totalPages > 1">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link shadow-sm" (click)="changePage(currentPage - 1)">הקודם</button>
+      </li>
+      <li class="page-item active"><span class="page-link shadow-sm">{{currentPage}} / {{totalPages}}</span></li>
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <button class="page-link shadow-sm" (click)="changePage(currentPage + 1)">הבא</button>
+      </li>
+    </ul>
+  </nav>
+</div>

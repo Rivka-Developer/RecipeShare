@@ -1,0 +1,136 @@
+<!-- <div class="container mt-5 text-end" dir="rtl">
+  <div class="card p-4 shadow">
+    <h2 class="mb-4">מה נבשל היום? <small class="text-muted">(חיפוש לפי רכיבים)</small></h2>
+    <div class="input-group mb-3">
+      <input type="text" #ing class="form-control" placeholder="הוסיפו רכיב (למשל: בצל, קמח)">
+      <button class="btn btn-primary" (click)="add(ing.value); ing.value=''">הוסף לרשימה</button>
+    </div>
+    
+    <div class="mb-3 d-flex flex-wrap gap-2">
+      <span *ngFor="let i of userIngs" class="badge bg-secondary p-2">
+        {{i}} <i class="bi bi-x cursor-pointer" (click)="remove(i)"></i>
+      </span>
+    </div>
+    
+    <button class="btn btn-success btn-lg w-100" 
+            [disabled]="userIngs.length === 0" 
+            (click)="search()">
+      חפש מתכונים מתאימים 
+    </button>
+  </div>
+
+
+  <div class="text-center mt-5" *ngIf="hasSearched && results.length === 0">
+    <div class="alert alert-info">
+      <i class="bi bi-info-circle"></i>
+      <p class="lead mb-0">לא מצאנו מתכונים שמתאימים לרכיבים האלו... נסו להוסיף רכיבים נוספים.</p>
+    </div>
+  </div>
+
+  <div class="row mt-5" *ngIf="results.length > 0">
+    <div class="col-12 mb-3">
+      <h3>נמצאו {{ results.length }} מתכונים מתאימים:</h3>
+    </div>
+    
+    <div class="col-md-4 mb-4" *ngFor="let r of results">
+      <div class="card h-100 border-primary shadow-sm">
+        <div class="position-absolute top-0 end-0 m-2 badge bg-warning text-dark">
+          {{r.score_display}} התאמה
+        </div>
+        
+        <img [src]="'http://127.0.0.1:5000' + r.main_image" 
+             class="card-img-top" 
+             *ngIf="r.main_image" 
+             alt="תמונת המתכון"
+             style="height: 200px; object-fit: cover;">
+        
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold">{{r.title}}</h5>
+          <p class="small text-muted mb-2">מאת: {{r.author}}</p>
+          
+          <div class="missing-ingredients mt-2" *ngIf="r.missing_ingredients && r.missing_ingredients.length > 0">
+            <h6 class="text-danger small fw-bold">חסר לך במטבח:</h6>
+            <ul class="list-unstyled">
+              <li *ngFor="let m of r.missing_ingredients" class="small text-secondary">
+                <i class="bi bi-dash-circle text-danger"></i> {{m}}
+              </li>
+            </ul>
+          </div>
+
+          <div *ngIf="r.can_make_now" class="alert alert-success py-2 px-3 small mb-2">
+            <i class="bi bi-check-circle-fill"></i> יש לך את כל הרכיבים!
+          </div>
+          
+          <div class="mt-auto">
+            <button class="btn btn-primary btn-sm w-100" [routerLink]="['/recipe', r.id]">
+              לצפייה במתכון המלא 
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+<div class="container mt-5 text-end" dir="rtl">
+  <div class="card p-4 shadow-sm border-0 bg-light">
+    <h2 class="mb-4 fw-bold">🔎 חיפוש חכם לפי רכיבים</h2>
+    [cite_start]<p class="text-muted">הזינו את הרכיבים שיש לכם בבית, ואנחנו נמצא את המתכון המושלם[cite: 4].</p>
+    
+    <div class="input-group mb-3 shadow-sm">
+      <input type="text" #ingInput class="form-control border-0" placeholder="למשל: בצל, שוקולד, קמח..." (keyup.enter)="add(ingInput.value); ingInput.value=''">
+      <button class="btn btn-primary px-4" (click)="add(ingInput.value); ingInput.value=''">הוסף רכיב</button>
+    </div>
+    
+    <div class="mb-3 d-flex flex-wrap gap-2">
+      <span *ngFor="let i of userIngs" class="badge bg-white text-dark border p-2 rounded-pill shadow-sm">
+        {{i}} <i class="bi bi-x-circle ms-1 cursor-pointer text-danger" (click)="remove(i)"></i>
+      </span>
+    </div>
+    
+    <button class="btn btn-success btn-lg w-100 shadow" [disabled]="userIngs.length === 0" (click)="search()">
+      מצא מתכונים מתאימים 
+    </button>
+  </div>
+
+  <div class="text-center mt-5" *ngIf="hasSearched && results.length === 0">
+    <div class="alert alert-warning shadow-sm">
+      [cite_start]<p class="lead mb-0">לא מצאנו מתכונים עם לפחות 20% התאמה לרכיבים האלו[cite: 58]. נסו להוסיף רכיבים בסיסיים.</p>
+    </div>
+  </div>
+
+  <div class="row mt-5" *ngIf="results.length > 0">
+    <div class="col-12 mb-4">
+      <h3 class="fw-bold text-primary">נמצאו {{ summary?.total_results }} תוצאות רלוונטיות:</h3>
+    </div>
+    
+    <div class="col-md-4 mb-4" *ngFor="let r of results">
+      <div class="card h-100 border-0 shadow-sm recipe-card">
+        <div class="position-absolute top-0 end-0 m-2">
+          <span class="badge bg-warning text-dark shadow-sm">{{r.score_display}} התאמה</span>
+          <div class="small fw-bold text-white bg-dark bg-opacity-50 px-2 py-1 rounded mt-1">{{r.match_level}}</div>
+        </div>
+        
+        <img [src]="'http://127.0.0.1:5000' + r.main_image" class="card-img-top" *ngIf="r.main_image" style="height: 200px; object-fit: cover;">
+        
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold">{{r.title}}</h5>
+          
+          <div class="missing-section mt-2 mb-3 p-2 bg-light rounded" *ngIf="r.missing_ingredients.length > 0">
+            <h6 class="text-danger small fw-bold mb-1">חסר לך להשלמת המנה:</h6>
+            <ul class="list-unstyled mb-0">
+              <li *ngFor="let m of r.missing_ingredients" class="small text-secondary">
+                <i class="bi bi-cart-plus me-1 text-danger"></i> {{m}}
+              </li>
+            </ul>
+          </div>
+
+          <div *ngIf="r.missing_ingredients.length === 0" class="alert alert-success py-1 px-2 small mb-3">
+             ✨ יש לך את כל הרכיבים!
+          </div>
+          
+          <button class="btn btn-primary w-100 mt-auto shadow-sm" [routerLink]="['/recipe', r.id]">למתכון המלא</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

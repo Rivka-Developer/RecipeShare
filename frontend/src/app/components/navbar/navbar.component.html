@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm py-3" dir="rtl">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-danger" routerLink="/">RECIPE_PROJECT</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">דף הבית</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/gallery" routerLinkActive="active">גלריה</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/search" routerLinkActive="active">חיפוש חכם</a>
+        </li>
+
+        <li class="nav-item" *ngIf="api.currentUser">
+          <a class="nav-link" routerLink="/personal" routerLinkActive="active">אזור אישי</a>
+        </li>
+
+        <li class="nav-item" *ngIf="api.currentUser?.role === 'Admin'">
+          <a class="nav-link text-warning" routerLink="/admin" routerLinkActive="active">ניהול מערכת</a>
+        </li>
+      </ul>
+      
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-white" *ngIf="api.currentUser">
+          שלום, <strong>{{api.currentUser.username}}</strong>!
+        </span>
+
+        <div *ngIf="!api.currentUser">
+          <button class="btn btn-outline-light btn-sm mx-1" routerLink="/login">התחברות</button>
+          <button class="btn btn-outline-danger btn-sm mx-1" routerLink="/register">הרשמה</button>
+        </div>
+
+        <button class="btn btn-danger btn-sm" *ngIf="api.currentUser" (click)="logout()">
+          התנתקות
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
